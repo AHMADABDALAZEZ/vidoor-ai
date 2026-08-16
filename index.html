@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Vidoora AI - مولد فيديوهات المنتجات</title>
+
+<style>
+*{box-sizing:border-box}
+
+body{
+margin:0;
+font-family:Arial,Tahoma,sans-serif;
+background:#080b12;
+color:#fff;
+min-height:100vh;
+}
+
+.container{
+width:100%;
+max-width:900px;
+margin:auto;
+padding:24px 16px 60px;
+}
+
+header{
+text-align:center;
+padding:25px 10px 35px;
+}
+
+.logo{
+font-size:38px;
+font-weight:900;
+background:linear-gradient(90deg,#7c5cff,#00d4ff);
+-webkit-background-clip:text;
+color:transparent;
+}
+
+.subtitle{
+color:#aeb6c7;
+margin-top:10px;
+font-size:16px;
+}
+
+.card{
+background:#111722;
+border:1px solid #252e3d;
+border-radius:20px;
+padding:22px;
+margin-bottom:18px;
+box-shadow:0 10px 35px rgba(0,0,0,.25);
+}
+
+h2{
+font-size:20px;
+margin-top:0;
+}
+
+label{
+display:block;
+margin:16px 0 8px;
+color:#dce2ed;
+font-weight:bold;
+}
+
+input,select,textarea{
+width:100%;
+padding:14px;
+border-radius:12px;
+border:1px solid #303a4c;
+background:#080c13;
+color:#fff;
+font-size:15px;
+outline:none;
+}
+
+input:focus,select:focus,textarea:focus{
+border-color:#735cff;
+}
+
+.upload{
+border:2px dashed #354158;
+border-radius:15px;
+padding:25px;
+text-align:center;
+cursor:pointer;
+color:#aeb6c7;
+}
+
+.upload:hover{
+border-color:#735cff;
+}
+
+#previewImage{
+max-width:180px;
+max-height:180px;
+margin:15px auto 0;
+display:none;
+border-radius:15px;
+}
+
+.grid{
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:15px;
+}
+
+@media(max-width:600px){
+.grid{grid-template-columns:1fr}
+}
+
+.button{
+width:100%;
+border:0;
+border-radius:14px;
+padding:16px;
+font-size:17px;
+font-weight:bold;
+cursor:pointer;
+color:#fff;
+background:linear-gradient(90deg,#7057ff,#00a9e8);
+margin-top:20px;
+}
+
+.button:active{
+transform:scale(.98);
+}
+
+.status{
+display:none;
+text-align:center;
+padding:20px;
+color:#aeb6c7;
+}
+
+.loader{
+width:42px;
+height:42px;
+border:4px solid #293244;
+border-top-color:#7c5cff;
+border-radius:50%;
+animation:spin 1s linear infinite;
+margin:0 auto 15px;
+}
+
+@keyframes spin{
+to{transform:rotate(360deg)}
+}
+
+.result{
+display:none;
+}
+
+.video-box{
+background:#05070b;
+border-radius:18px;
+aspect-ratio:9/16;
+max-width:320px;
+margin:20px auto;
+display:flex;
+align-items:center;
+justify-content:center;
+text-align:center;
+padding:25px;
+border:1px solid #293244;
+}
+
+.product-title{
+font-size:23px;
+font-weight:bold;
+}
+
+.demo-text{
+color:#aeb6c7;
+margin-top:12px;
+line-height:1.7;
+}
+
+.download{
+display:block;
+text-align:center;
+text-decoration:none;
+padding:15px;
+border-radius:13px;
+background:#1d2635;
+color:white;
+margin-top:15px;
+}
+
+.footer{
+text-align:center;
+color:#687286;
+font-size:13px;
+margin-top:35px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<header>
+<div class="logo">Vidoora AI</div>
+<div class="subtitle">
+حوّل رابط المنتج إلى فيديو إعلاني احترافي بالذكاء الاصطناعي
+</div>
+</header>
+
+<div class="card">
+
+<h2>🛍️ معلومات المنتج</h2>
+
+<label>رابط المنتج</label>
+<input
+id="productUrl"
+type="url"
+placeholder="ضع رابط منتج Amazon هنا">
+
+<label>اسم المنتج</label>
+<input
+id="productName"
+type="text"
+placeholder="مثال: ساعة ذكية رياضية">
+
+<label>صورة المنتج</label>
+
+<label class="upload">
+📸 اضغط لاختيار صورة المنتج
+<input
+id="productImage"
+type="file"
+accept="image/*"
+hidden>
+<div id="imageText">لم يتم اختيار صورة</div>
+<img id="previewImage">
+</label>
+
+</div>
+
+<div class="card">
+
+<h2>🎬 إعدادات الفيديو</h2>
+
+<div class="grid">
+
+<div>
+<label>نوع الإعلان</label>
+<select id="style">
+<option>إعلان احترافي</option>
+<option>UGC - تجربة مستخدم</option>
+<option>حماسي</option>
+<option>فاخر</option>
+<option>عرض سريع</option>
+<option>مشكلة وحل</option>
+</select>
+</div>
+
+<div>
+<label>مدة الفيديو</label>
+<select id="duration">
+<option>15 ثانية</option>
+<option>30 ثانية</option>
+<option>45 ثانية</option>
+<option>60 ثانية</option>
+</select>
+</div>
+
+<div>
+<label>اللغة</label>
+<select id="language">
+<option>العربية</option>
+<option>English</option>
+<option>Français</option>
+<option>Español</option>
+<option>Deutsch</option>
+</select>
+</div>
+
+<div>
+<label>اللهجة</label>
+<select id="accent">
+<option>العربية المصرية</option>
+<option>العربية الفصحى</option>
+<option>الخليجية</option>
+<option>الشامية</option>
+<option>English US</option>
+<option>English UK</option>
+</select>
+</div>
+
+<div>
+<label>التعليق الصوتي</label>
+<select id="voice">
+<option>رجل - حماسي</option>
+<option>رجل - طبيعي</option>
+<option>رجل - فاخر</option>
+<option>امرأة - حماسية</option>
+<option>امرأة - طبيعية</option>
+<option>امرأة - إعلانية</option>
+</select>
+</div>
+
+<div>
+<label>سرعة الصوت</label>
+<select id="speed">
+<option>بطيء</option>
+<option>طبيعي</option>
+<option>سريع</option>
+</select>
+</div>
+
+</div>
+
+<label>🎙️ نص إضافي اختياري</label>
+<textarea
+id="extraText"
+rows="4"
+placeholder="مثال: ركز على السعر والعرض الحالي..."></textarea>
+
+<button class="button" onclick="generateVideo()">
+🚀 إنشاء الفيديو بالذكاء الاصطناعي
+</button>
+
+</div>
+
+<div id="status" class="card status">
+
+<div class="loader"></div>
+
+<div id="statusText">
+جاري تحليل المنتج...
+</div>
+
+</div>
+
+<div id="result" class="card result">
+
+<h2>🎬 الفيديو جاهز للمعاينة</h2>
+
+<div class="video-box">
+
+<div>
+<div class="product-title" id="resultTitle">
+فيديو المنتج
+</div>
+
+<div class="demo-text">
+سيتم هنا عرض الفيديو الإعلاني النهائي بنسبة 9:16
+مع التعليق الصوتي والترجمة والموسيقى.
+</div>
+</div>
+
+</div>
+
+<a class="download" href="#" onclick="alert('سيتم تفعيل تحميل MP4 بعد ربط محرك توليد الفيديو.')">
+⬇️ تحميل الفيديو MP4
+</a>
+
+</div>
+
+<div class="footer">
+Vidoora AI © 2026 — AI Product Video Generator
+</div>
+
+</div>
+
+<script>
+
+const imageInput=document.getElementById("productImage");
+const previewImage=document.getElementById("previewImage");
+const imageText=document.getElementById("imageText");
+
+imageInput.addEventListener("change",function(){
+
+const file=this.files[0];
+
+if(!file)return;
+
+imageText.textContent=file.name;
+
+const reader=new FileReader();
+
+reader.onload=function(e){
+
+previewImage.src=e.target.result;
+previewImage.style.display="block";
+
+};
+
+reader.readAsDataURL(file);
+
+});
+
+function generateVideo(){
+
+const productName=
+document.getElementById("productName").value.trim();
+
+const productUrl=
+document.getElementById("productUrl").value.trim();
+
+if(!productName && !productUrl){
+
+alert("من فضلك أدخل رابط المنتج أو اسم المنتج أولاً.");
+return;
+
+}
+
+const status=
+document.getElementById("status");
+
+const result=
+document.getElementById("result");
+
+const statusText=
+document.getElementById("statusText");
+
+const resultTitle=
+document.getElementById("resultTitle");
+
+result.style.display="none";
+status.style.display="block";
+
+const steps=[
+"جاري تحليل معلومات المنتج...",
+"جاري إنشاء Hook جذاب...",
+"جاري كتابة النص الإعلاني...",
+"جاري إعداد مشاهد الفيديو...",
+"جاري تجهيز التعليق الصوتي...",
+"جاري إضافة الترجمة والموسيقى...",
+"جاري تجهيز الفيديو النهائي..."
+];
+
+let i=0;
+
+const interval=setInterval(()=>{
+
+statusText.textContent=steps[i];
+
+i++;
+
+if(i>=steps.length){
+
+clearInterval(interval);
+
+setTimeout(()=>{
+
+status.style.display="none";
+result.style.display="block";
+
+resultTitle.textContent=
+productName || "فيديو المنتج";
+
+},1200);
+
+}
+
+},900);
+
+}
+
+</script>
+
+</body>
+  </html>
